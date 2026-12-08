@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#10134a">
+<meta name="description" content="เว็บแอปคาราโอเกะ เล่น YouTube และปรับคีย์ไฟล์เสียงส่วนตัว">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>คาราโอเกะ — ร้องได้ทุกที่</title>
+<style>
+:root{--navy:#10134a;--blue:#087cf0;--purple:#6c2cff;--ink:#17204b;--muted:#6c7394;--panel:#fff;--line:#dce3ff;--green:#0c9c54}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:linear-gradient(140deg,#eef3ff,#f8f5ff 55%,#e8f7ff);color:var(--ink)}
+header{padding:22px clamp(16px,4vw,48px);background:radial-gradient(ellipse at 75% 0,#633cff 0,transparent 42%),linear-gradient(120deg,#080c42,#192e88 65%,#420f83);color:white;position:relative;overflow:hidden}
+header:after{content:"♫  ♪  ♬";position:absolute;right:4%;top:10px;font-size:clamp(36px,7vw,88px);opacity:.16;letter-spacing:15px}
+.brand{font-size:clamp(28px,4vw,48px);font-weight:900;line-height:1.1;position:relative;z-index:1}.brand span{color:#ffcf27;text-shadow:0 2px #9d4b00}.tagline{margin-top:8px;color:#e6eaff;position:relative;z-index:1}
+.wrap{max-width:1500px;margin:auto;padding:20px;display:grid;grid-template-columns:205px minmax(0,1fr) 340px;gap:16px}
+nav,.card,.side-card{background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:0 8px 28px #2a3b8710;overflow:hidden}
+nav{padding:12px;height:max-content;position:sticky;top:12px}nav button{display:flex;gap:10px;align-items:center;width:100%;border:0;background:transparent;padding:13px 12px;border-radius:12px;text-align:left;font:inherit;color:var(--ink);cursor:pointer}nav button.active,nav button:hover{background:#eaf1ff;color:#075fd0;font-weight:750}.nav-note{margin-top:12px;padding:12px;background:#f1edff;border-radius:12px;font-size:13px;color:#50428c}
+main{min-width:0}.search{display:flex;gap:8px;margin-bottom:14px}.search input{flex:1;min-width:0;border:1px solid #d6defa;border-radius:12px;padding:13px 14px;font:inherit;background:white}.btn{border:0;border-radius:12px;padding:11px 15px;font:inherit;font-weight:750;cursor:pointer;transition:transform .12s,filter .12s}.btn:active{transform:scale(.98)}.primary{background:linear-gradient(135deg,#078bff,#2455e8);color:white;box-shadow:0 4px 12px #087cf033}.secondary{background:#edf1ff;color:#24316c}.purple{background:linear-gradient(135deg,#7a35ff,#4b26d9);color:#fff}.green{background:linear-gradient(135deg,#14b864,#078744);color:white}.danger{background:#fff0f0;color:#a52d42}
+.section-title{font-size:18px;font-weight:850;margin:0 0 12px}.player-shell{background:#080d28;border-radius:16px;padding:8px;box-shadow:0 8px 24px #14174b26}.youtube-frame{width:100%;aspect-ratio:16/9;border:0;border-radius:10px;background:#080d28;display:block}.player-placeholder{aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;text-align:center;color:#d9e0ff;padding:25px;background:radial-gradient(ellipse at 50% 45%,#3a2487,#080d28 70%);border-radius:10px}.placeholder-icon{font-size:58px;display:block;color:#ff3e58}.player-foot{display:flex;gap:8px;align-items:center;justify-content:space-between;color:#cfd6ff;font-size:13px;padding:8px 5px 1px;flex-wrap:wrap}
+.card{padding:16px;margin-top:16px}.mode-tabs{display:flex;gap:8px;margin-bottom:12px}.mode-tabs button{flex:1}.hidden{display:none!important}.url-row{display:flex;gap:8px}.url-row input{flex:1;min-width:0}.field{width:100%;border:1px solid #d6defa;border-radius:11px;padding:11px 12px;font:inherit;background:white}.hint{color:var(--muted);font-size:12px;line-height:1.55;margin:9px 0 0}.right-col{display:flex;flex-direction:column;gap:14px}.side-card{padding:16px}.control-title{font-weight:850;font-size:18px;margin-bottom:14px}.key-box{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#f1f4ff;padding:10px;border-radius:14px}.key-box .btn{font-size:22px;min-width:48px;padding:8px}.key-number{font-size:26px;font-weight:900;min-width:50px;text-align:center;color:#1b48b9}.range-row{display:flex;align-items:center;gap:10px;margin:15px 0}.range-row input{width:100%;accent-color:#087cf0}.transport{display:flex;gap:8px;margin-top:12px}.transport .btn{flex:1}.file-panel{border:1px solid #a8e3c1;background:linear-gradient(145deg,#f4fff8,#fff);border-radius:15px;padding:14px}.file-panel .control-title{color:#087a40}.file-name{font-size:13px;color:#58647e;overflow-wrap:anywhere;margin-top:8px}.file-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.file-actions .btn{flex:1}.queue{list-style:none;padding:0;margin:10px 0 0;max-height:230px;overflow:auto}.queue li{padding:10px;border-bottom:1px solid #edf0fa;display:flex;gap:8px;align-items:center;font-size:14px}.queue li button{margin-left:auto}.status{font-size:13px;padding:9px 11px;background:#f0f3ff;color:#384574;border-radius:10px;margin-top:10px;min-height:36px}.footer{max-width:1500px;padding:0 20px 24px;margin:auto;color:#697294;font-size:12px;line-height:1.6}
+@media(max-width:1100px){.wrap{grid-template-columns:165px minmax(0,1fr)}.right-col{grid-column:2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}nav{grid-row:1 / span 2}.right-col .side-card{min-width:0}}
+@media(max-width:700px){header{padding:18px 16px}.wrap{display:flex;flex-direction:column;padding:12px;gap:12px}nav{position:static;display:flex;overflow:auto;gap:5px;padding:7px}nav button{white-space:nowrap;width:auto;flex:0 0 auto;padding:10px 12px}.nav-note{display:none}.right-col{display:flex}.card{padding:13px;margin-top:12px}.side-card{padding:13px}.search .btn{padding:10px 12px}.transport{flex-wrap:wrap}.transport .btn{min-width:28%}.footer{padding:0 14px 20px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">🎤 คาราโอเกะ <span>ร้องได้ทุกที่</span></div>
+  <div class="tagline">เปิดเพลงจาก YouTube • ปรับคีย์ไฟล์เสียงได้ • ใช้ได้ทั้งคอมและมือถือ</div>
+</header>
+<div class="wrap">
+<nav aria-label="เมนูหลัก">
+  <button class="active" data-section="home">🏠 หน้าหลัก</button>
+  <button data-section="youtube">▶️ YouTube</button>
+  <button data-section="audio">🎵 เพลงของฉัน</button>
+  <button data-section="favorites">⭐ รายการโปรด</button>
+  <button data-section="history">🕘 ประวัติ</button>
+  <button id="installBtn" class="hidden">⬇️ ติดตั้งแอป</button>
+  <div class="nav-note">เคล็ดลับ: ใช้หูฟังเพื่อฟังเสียงชัดขึ้น และปรับคีย์ทีละ 1 ครึ่งเสียงตามช่วงเสียงของคุณ</div>
+</nav>
+
+<main>
+  <div class="search">
+    <input id="songSearch" placeholder="ค้นหาเพลง / ศิลปิน (เปิดผลค้นหา YouTube)" aria-label="ค้นหาเพลง">
+    <button class="btn primary" id="searchBtn">ค้นหา</button>
+  </div>
+
+  <section class="player-shell" id="youtubeSection">
+    <div id="ytPlaceholder" class="player-placeholder">
+      <div><span class="placeholder-icon">▶</span><h2>พร้อมร้องเพลงหรือยัง?</h2><p>วางลิงก์ YouTube ด้านล่างเพื่อเริ่มเล่น</p></div>
+    </div>
+    <iframe id="ytFrame" class="youtube-frame hidden" title="เครื่องเล่น YouTube" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    <div class="player-foot"><span>▶ YouTube Player</span><span>หมายเหตุ: ปรับคีย์ YouTube โดยตรงไม่ได้ในเครื่องเล่นมาตรฐาน</span></div>
+  </section>
+  <section class="card" id="youtubeControls">
+    <h2 class="section-title">🔗 เปิดเพลงจาก YouTube</h2>
+    <div class="url-row"><input class="field" id="youtubeUrl" placeholder="วางลิงก์ YouTube เช่น https://youtu.be/..." aria-label="ลิงก์ YouTube"><button class="btn primary" id="loadYoutube">เปิดเพลง</button></div>
+    <p class="hint">ใช้ลิงก์วิดีโอ YouTube ปกติ หากวิดีโอปิดการฝัง ให้กดเปิดใน YouTube จากผลค้นหาแทน คุณสามารถค้นหาเพลงด้วยช่องด้านบนแล้วคัดลอกลิงก์มาวางที่นี่</p>
+    <div class="file-actions"><button class="btn secondary" id="openYoutube">เปิด YouTube</button><button class="btn secondary" id="favoriteYoutube">☆ บันทึกลิงก์นี้เป็นรายการโปรด</button></div>
+  </section>
+
+  <section class="card" id="audioSection">
+    <h2 class="section-title">🎧 เครื่องเล่นไฟล์เสียง — ปรับคีย์ได้จริง</h2>
+    <p class="hint">เลือกไฟล์เสียงที่คุณมีสิทธิ์ใช้งานจากอุปกรณ์ของคุณ เช่น MP3, WAV หรือ OGG ไฟล์จะเล่นในเบราว์เซอร์และไม่ถูกอัปโหลดไปยังเว็บไซต์</p>
+    <input class="field" type="file" id="audioFile" accept="audio/*">
+    <div class="file-name" id="fileName">ยังไม่ได้เลือกไฟล์</div>
+    <div class="status" id="audioStatus">เลือกไฟล์เสียงเพื่อเริ่มต้น</div>
+  </section>
+  <section class="card" id="favoritesSection">
+    <h2 class="section-title">⭐ รายการโปรด</h2>
+    <ul class="queue" id="favoritesList"><li>ยังไม่มีรายการโปรด</li></ul>
+  </section>
+  <section class="card" id="historySection">
+    <h2 class="section-title">🕘 ประวัติการเปิดเพลง</h2>
+    <ul class="queue" id="historyList"><li>ยังไม่มีประวัติ</li></ul>
+    <button class="btn secondary" id="clearHistory">ล้างประวัติ</button>
+  </section>
+</main>
+
+<aside class="right-col">
+  <section class="side-card">
+    <div class="control-title">🎚️ ควบคุมไฟล์เสียง</div>
+    <div class="key-box"><button class="btn primary" id="keyDown" aria-label="ลดคีย์">−</button><div><div style="font-size:12px;color:#657092;text-align:center">คีย์เพลง</div><div class="key-number" id="keyValue">0</div></div><button class="btn primary" id="keyUp" aria-label="เพิ่มคีย์">+</button></div>
+    <div class="hint">ช่วงคีย์ −6 ถึง +6 ครึ่งเสียง</div>
+    <div class="range-row"><span>🔊</span><input id="volume" type="range" min="0" max="100" value="80" aria-label="ระดับเสียง"><strong id="volumeValue">80%</strong></div>
+    <div class="transport"><button class="btn green" id="playAudio">▶ เล่น</button><button class="btn secondary" id="pauseAudio">Ⅱ หยุดชั่วคราว</button></div>
+    <div class="transport"><button class="btn secondary" id="stopAudio">■ หยุดเพลง</button></div>
+    <div class="status" id="pitchStatus">คีย์ปัจจุบัน: 0 (ต้นฉบับ)</div>
+  </section>
+  <section class="side-card">
+    <div class="control-title">📃 ค้นหาเพลงบน YouTube</div>
+    <p class="hint">การค้นหาจะเปิดเว็บไซต์ YouTube ในแท็บใหม่ เพื่อให้คุณเลือกวิดีโอและคัดลอกลิงก์กลับมา</p>
+    <button class="btn primary" style="width:100%;margin-top:10px" id="searchYoutube">🔎 ค้นหาบน YouTube</button>
+  </section>
+  <section class="side-card">
+    <div class="control-title">💡 วิธีใช้งาน</div>
+    <p class="hint">1. ค้นหาเพลงและวางลิงก์ YouTube เพื่อดูวิดีโอ<br>2. เลือกไฟล์เสียงส่วนตัวเพื่อปรับคีย์<br>3. กด + หรือ − เพื่อเปลี่ยนคีย์ทีละครึ่งเสียง<br>4. เพิ่มเว็บนี้ไว้หน้าจอหลักเพื่อใช้เหมือนแอป</p>
+    <button class="btn secondary" style="width:100%;margin-top:10px" id="installHelp">วิธีติดตั้งบนมือถือ</button>
+  </section>
+</aside>
+</div>
+<div class="footer">แอปนี้ไม่ใช่ผลิตภัณฑ์ของ YouTube และไม่ดาวน์โหลดหรือบันทึกเสียงจาก YouTube การเล่นขึ้นอยู่กับการตั้งค่าของวิดีโอและข้อกำหนดของ YouTube การปรับคีย์ใช้กับไฟล์เสียงที่เลือกในเครื่องเท่านั้น</div>
+
+<script src="https://cdn.jsdelivr.net/npm/tone@15.1.22/build/Tone.js"></script>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  let pitch = 0, player = null, pitchShift = null, currentObjectUrl = null, currentYoutubeUrl = "";
+  let favorites = load("karaoke-favorites"), history = load("karaoke-history");
+  let deferredInstall = null;
+  function load(key){try{return JSON.parse(localStorage.getItem(key)||"[]")}catch(e){return []}}
+  function save(key,value){localStorage.setItem(key,JSON.stringify(value))}
+  function setStatus(message){$("audioStatus").textContent=message}
+  function extractYoutubeId(raw){
+    try {
+      const u = new URL(raw);
+      if (u.hostname === "youtu.be") return u.pathname.slice(1).split("/")[0];
+      if (u.hostname.endsWith("youtube.com") || u.hostname.endsWith("youtube-nocookie.com")) {
+        if (u.pathname === "/watch") return u.searchParams.get("v");
+        const m=u.pathname.match(/^\/(embed|shorts|live)\/([^/?]+)/); if(m)return m[2];
+      }
+    } catch(e) {}
+    if (/^[A-Za-z0-9_-]{11}$/.test(raw.trim())) return raw.trim();
+    return null;
+  }
+  function addHistory(item){history.unshift({...item,at:new Date().toLocaleString("th-TH")});history=history.slice(0,30);save("karaoke-history",history);renderHistory()}
+  function loadYoutube(){
+    const raw=$("youtubeUrl").value.trim(), id=extractYoutubeId(raw);
+    if(!id){alert("ลิงก์ไม่ถูกต้อง กรุณาวางลิงก์วิดีโอ YouTube");return}
+    currentYoutubeUrl="https://www.youtube.com/watch?v="+id;
+    $("ytFrame").src="https://www.youtube-nocookie.com/embed/"+encodeURIComponent(id)+"?rel=0";
+    $("ytFrame").classList.remove("hidden");$("ytPlaceholder").classList.add("hidden");
+    addHistory({type:"youtube",title:"YouTube: "+id,url:currentYoutubeUrl});
+  }
+  $("loadYoutube").addEventListener("click",loadYoutube);
+  $("youtubeUrl").addEventListener("keydown",e=>{if(e.key==="Enter")loadYoutube()});
+  function searchYoutube(){const q=$("songSearch").value.trim();if(!q){alert("พิมพ์ชื่อเพลงหรือศิลปินก่อนครับ");return}window.open("https://www.youtube.com/results?search_query="+encodeURIComponent(q),"_blank","noopener");}
+  $("searchBtn").addEventListener("click",searchYoutube);$("searchYoutube").addEventListener("click",searchYoutube);
+  $("songSearch").addEventListener("keydown",e=>{if(e.key==="Enter")searchYoutube()});
+  $("openYoutube").addEventListener("click",()=>window.open(currentYoutubeUrl||"https://www.youtube.com","_blank","noopener"));
+  $("favoriteYoutube").addEventListener("click",()=>{if(!currentYoutubeUrl){alert("เปิดลิงก์ YouTube ก่อนครับ");return}if(!favorites.some(x=>x.url===currentYoutubeUrl)){favorites.unshift({type:"youtube",title:"YouTube "+extractYoutubeId(currentYoutubeUrl),url:currentYoutubeUrl});save("karaoke-favorites",favorites);renderFavorites()}});
+  async function setupAudio(file){
+    if(!file)return;
+    try{
+      if(player){player.stop();player.dispose();player=null}
+      if(pitchShift){pitchShift.dispose();pitchShift=null}
+      if(currentObjectUrl)URL.revokeObjectURL(currentObjectUrl);
+      currentObjectUrl=URL.createObjectURL(file);
+      await Tone.start();
+      pitchShift=new Tone.PitchShift({pitch:pitch,windowSize:0.1,delayTime:0.1,feedback:0}).toDestination();
+      pitchShift.wet.value=1;
+      player=new Tone.Player({url:currentObjectUrl,autostart:false,loop:false,onload:()=>setStatus("โหลดไฟล์แล้ว พร้อมเล่น")}).connect(pitchShift);
+      player.volume.value=Tone.gainToDb(Math.max(0.001,Number($("volume").value)/100));
+      $("fileName").textContent=file.name;
+      $("audioStatus").textContent="กำลังโหลดไฟล์เสียง…";
+      addHistory({type:"audio",title:file.name});
+    }catch(err){console.error(err);setStatus("โหลดไฟล์ไม่สำเร็จ กรุณาลองไฟล์เสียงอื่นหรือใช้เบราว์เซอร์รุ่นใหม่")}
+  }
+  $("audioFile").addEventListener("change",e=>setupAudio(e.target.files[0]));
+  async function play(){if(!player){alert("กรุณาเลือกไฟล์เสียงก่อนครับ");return}try{await Tone.start();if(player.state==="started")return;player.start();setStatus("กำลังเล่น: "+$("fileName").textContent)}catch(e){setStatus("เล่นไม่ได้: "+e.message)}}
+  $("playAudio").addEventListener("click",play);
+  $("pauseAudio").addEventListener("click",()=>{if(player&&player.state==="started"){player.pause();setStatus("หยุดชั่วคราว")}});
+  $("stopAudio").addEventListener("click",()=>{if(player){player.stop();setStatus("หยุดเพลงแล้ว")}});
+  function updatePitch(next){pitch=Math.max(-6,Math.min(6,next));$("keyValue").textContent=(pitch>0?"+":"")+pitch;$("pitchStatus").textContent="คีย์ปัจจุบัน: "+(pitch>0?"+":"")+pitch+(pitch===0?" (ต้นฉบับ)":" ครึ่งเสียง");if(pitchShift)pitchShift.pitch=pitch}
+  $("keyDown").addEventListener("click",()=>updatePitch(pitch-1));$("keyUp").addEventListener("click",()=>updatePitch(pitch+1));
+  $("volume").addEventListener("input",e=>{const v=Number(e.target.value);$("volumeValue").textContent=v+"%";if(player)player.volume.value=Tone.gainToDb(Math.max(.001,v/100))});
+  function renderFavorites(){const ul=$("favoritesList");ul.innerHTML="";if(!favorites.length){ul.innerHTML="<li>ยังไม่มีรายการโปรด</li>";return}favorites.forEach((x,i)=>{const li=document.createElement("li"),span=document.createElement("span"),open=document.createElement("button"),del=document.createElement("button");span.textContent=x.title;open.className="btn secondary";open.textContent="เปิด";open.addEventListener("click",()=>{if(x.url){$("youtubeUrl").value=x.url;loadYoutube();window.scrollTo({top:0,behavior:"smooth"})}});del.className="btn danger";del.textContent="ลบ";del.addEventListener("click",()=>{favorites.splice(i,1);save("karaoke-favorites",favorites);renderFavorites()});li.append(span,open,del);ul.append(li)})}
+  function renderHistory(){const ul=$("historyList");ul.innerHTML="";if(!history.length){ul.innerHTML="<li>ยังไม่มีประวัติ</li>";return}history.forEach(x=>{const li=document.createElement("li"),span=document.createElement("span");span.textContent=x.title+" · "+x.at;li.append(span);ul.append(li)})}
+  $("clearHistory").addEventListener("click",()=>{if(confirm("ต้องการล้างประวัติการเล่นทั้งหมดหรือไม่?")){history=[];save("karaoke-history",history);renderHistory()}});
+  document.querySelectorAll("nav button[data-section]").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll("nav button[data-section]").forEach(b=>b.classList.remove("active"));btn.classList.add("active");const sec=btn.dataset.section;if(sec==="youtube")$("youtubeSection").scrollIntoView({behavior:"smooth"});else if(sec==="audio")$("audioSection").scrollIntoView({behavior:"smooth"});else if(sec==="favorites")$("favoritesSection").scrollIntoView({behavior:"smooth"});else if(sec==="history")$("historySection").scrollIntoView({behavior:"smooth"});else window.scrollTo({top:0,behavior:"smooth"})}));
+  $("installHelp").addEventListener("click",()=>alert("Android: เปิดเว็บนี้ใน Chrome > เมนู ⋮ > ติดตั้งแอป หรือ เพิ่มลงในหน้าจอหลัก\n\n iPhone: เปิดใน Safari > ปุ่มแชร์ > Add to Home Screen (เพิ่มไปยังหน้าจอโฮม)\n\nต้องเผยแพร่ผ่าน HTTPS ก่อนจึงจะติดตั้งได้"));
+  window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstall=e;$("installBtn").classList.remove("hidden")});
+  $("installBtn").addEventListener("click",async()=>{if(!deferredInstall){alert("ใช้เมนูเบราว์เซอร์เพื่อเพิ่มไปยังหน้าจอหลัก");return}deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;$("installBtn").classList.add("hidden")});
+  if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
+  renderFavorites();renderHistory();updatePitch(0);
+})();
+</script>
+</body>
+</html>
