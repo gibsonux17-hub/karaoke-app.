@@ -1,0 +1,13 @@
+{
+  "name": "คาราโอเกะ — ร้องได้ทุกที่",
+  "short_name": "คาราโอเกะ",
+  "description": "เปิด YouTube และปรับคีย์ไฟล์เสียงส่วนตัว",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#eef3ff",
+  "theme_color": "#10134a",
+  "icons": [
+    {"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}
+  ]
+}
